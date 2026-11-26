@@ -1,0 +1,57 @@
+{
+  "name": "olympus-ai",
+  "version": "1.0.0",
+  "description": "Olympus AI - Speak, and the gods will answer.",
+  "main": "main.js",
+  "author": "Olympus",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "prepare-app": "node scripts/copy-app.js",
+    "start": "npm run prepare-app && electron .",
+    "dist": "npm run prepare-app && electron-builder --mac dmg --universal --publish never"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.olympus.ai",
+    "productName": "Olympus",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "artifactName": "Olympus-mac.${ext}",
+      "extendInfo": {
+        "CFBundleURLTypes": [
+          {
+            "CFBundleURLName": "Olympus",
+            "CFBundleURLSchemes": [
+              "olympus"
+            ]
+          }
+        ]
+      }
+    },
+    "dmg": {
+      "title": "Install Olympus"
+    }
+  }
+}
